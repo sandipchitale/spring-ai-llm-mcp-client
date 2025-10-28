@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: spring-ai-llm-mcp-client
+  main:
+    web-application-type: none
+  ai:
+    ollama:
+      chat:
+        model: "Llama3.1:8b"
+#        model: "gemma3:4b"
+    mcp:
+      client:
+        enabled: true
+        name: spring-ai-mcp-client
+        type: SYNC
+        streamable-http:
+          connections:
+            spring-ai-mcp-server:
+              url: "http://localhost:8765/mcp"
+        version: 1.0.0
+
+logging:
+  level:
+    root: off
+    sun:
+      rmi: off
+    javax:
+      management: off
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health"
